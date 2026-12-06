@@ -113,7 +113,7 @@ public:
   TDynamicVector operator+(T val) {
       TDynamicVector<T> temp(sz);
       for (int i = 0; i < sz; i++) {
-          temp.pMem[i] = (*this).pMem[i] + val;
+          temp.pMem[i] = this->pMem[i] + val;
       }
       return temp;
   }
@@ -121,7 +121,7 @@ public:
   TDynamicVector operator-(T val) {
       TDynamicVector<T> temp(sz);
       for (int i = 0; i < sz; i++) {
-          temp.pMem[i] = (*this).pMem[i] - val;
+          temp.pMem[i] = this->pMem[i] - val;
       }
       return temp;
   }
@@ -129,36 +129,36 @@ public:
   TDynamicVector operator*(T val) {
       TDynamicVector<T> temp(sz);
       for (int i = 0; i < sz; i++) {
-          temp.pMem[i] = (*this).pMem[i] * val;
+          temp.pMem[i] = this->pMem[i] * val;
       }
       return temp;
   }
 
   // векторные операции
   TDynamicVector operator+(const TDynamicVector& v) {
-      if ((*this).sz != v.sz) throw std::exception();
+      if (this->sz != v.sz) throw std::exception();
       TDynamicVector<T> temp(sz);
       for (int i = 0; i < sz; i++) {
-          temp.pMem[i] = (*this).pMem[i] + v.pMem[i];
+          temp.pMem[i] = this->pMem[i] + v.pMem[i];
       }
       return temp;
   }
 
   TDynamicVector operator-(const TDynamicVector& v) {
-      if ((*this).sz != v.sz) throw std::exception();
+      if (this->sz != v.sz) throw std::exception();
       TDynamicVector<T> temp(sz);
       for (int i = 0; i < sz; i++) {
-          temp.pMem[i] = (*this).pMem[i] - v.pMem[i];
+          temp.pMem[i] = this->pMem[i] - v.pMem[i];
       }
       return temp;
   }
 
   T operator*(const TDynamicVector& v)
   {
-      if ((*this).sz != v.sz) throw std::exception();
+      if (this->sz != v.sz) throw std::exception();
       T result{};
       for (int i = 0; i < sz; i++) {
-          result += ((*this).pMem[i] * v.pMem[i]);
+          result += (this->pMem[i] * v.pMem[i]);
       }
       return result;
   }
@@ -206,13 +206,18 @@ public:
   using TDynamicVector<TDynamicVector<T>>::at;
 
   // сравнение
-  bool operator==(const TDynamicMatrix& m) const noexcept
+  bool operator==(const TDynamicMatrix<T>& m) const noexcept
   {
       if (sz != m.sz) return false;
       for (int i = 0; i < sz; i++) {
           if (pMem[i] != m.pMem[i]) return false;
       }
       return true;
+  }
+
+  bool operator!=(const TDynamicMatrix<T>& m) const noexcept
+  {
+      return !(*this == m);
   }
 
   // матрично-скалярные операции

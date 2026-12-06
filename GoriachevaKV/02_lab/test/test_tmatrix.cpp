@@ -42,7 +42,7 @@ TEST(TDynamicMatrix, copied_matrix_has_its_own_memory)
 	m1[0][2] = 3;
 	TDynamicMatrix<int> m2(m1);
 	m2[0][2] = 10;
-	EXPECT_EQ(m1[0][2], 3);
+	EXPECT_NE(m1, m2);
 }
 
 TEST(TDynamicMatrix, can_get_size)

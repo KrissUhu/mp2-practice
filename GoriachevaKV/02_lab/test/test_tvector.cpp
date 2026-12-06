@@ -37,7 +37,7 @@ TEST(TDynamicVector, copied_vector_has_its_own_memory) {
 	TDynamicVector<int> v1(arr, 5);
 	TDynamicVector<int> v2(v1);
 	v2[0] = 10;
-	EXPECT_EQ(v1[0], 1);
+	EXPECT_NE(v1, v2);
 }
 
 TEST(TDynamicVector, can_get_size)
